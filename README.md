@@ -53,8 +53,8 @@ Those plugins belong to their authors, so they aren't in this repo. Grab them fr
 The pack is `Frontier-pack.zip` on the Releases page. In `server.properties`:
 
 ```properties
-resource-pack=<link to Frontier-pack.zip from the Releases page>
-resource-pack-sha1=<sha1 listed in the release notes>
+resource-pack=https://github.com/loyrZ/the-frontier/releases/latest/download/Frontier-pack.zip
+resource-pack-sha1=606a3729af4dcf568a30f1f916b49094e4f2a7cd
 require-resource-pack=false
 ```
 
