@@ -1,0 +1,198 @@
+# BendingBooks settings. Run /bendingbooks reload after editing.
+
+# Chance (0.0 - 1.0) that a naturally generated loot chest gives the opener a book.
+book-chance: 1.0
+
+# 1.1.0: every new loot chest gives a book, even if book-chance misses.
+# A player is never offered the same book twice, even if they left the first copy in a chest.
+# When there's no new book left for their level, the chest just has no book.
+guaranteed-book: true
+
+# 1.1.0: airbenders never take fall damage.
+air-no-fall-damage: true
+
+# 1.1.1: element buffs never wear off (even when the server lags).
+# Air: Jump Boost IV. Water: Dolphin's Grace.
+permanent-element-effects: true
+
+# 1.1.1: when a player switches to a different element, remove all of their potion effects.
+clear-effects-on-switch: true
+
+# 1.1.2: every firebender uses blue fire (Bending's bending.bluefire permission).
+blue-fire-for-everyone: true
+
+# The one ability each element starts with. Use the ability's name as Bending shows it.
+starter-abilities:
+  air: AirBlast
+  water: WaterManipulation
+  earth: EarthBlast
+  fire: FireBlast
+
+# Passive abilities (the ones that work automatically, like air agility) are given for free
+# with the element. Set to false to make them book-only as well.
+free-passives: true
+
+# Combo books only drop once the player knows every ability the combo uses.
+combos-need-parts: true
+
+# ---------------------------------------------------------------------------
+# Bending levels
+# A player's level goes up as they learn more abilities of their element
+# (the starter ability counts). Each ability has a tier, and chests only give
+# books for tiers the player has reached. A book above their level can't be
+# read until they level up.
+# ---------------------------------------------------------------------------
+levels:
+  # name: how many abilities a player must know to reach this level
+  - name: Novice
+    abilities-needed: 1
+  - name: Adept
+    abilities-needed: 3
+  - name: Expert
+    abilities-needed: 6
+  - name: Master
+    abilities-needed: 9
+
+# Tier of each ability: 1 = Novice, 2 = Adept, 3 = Expert, 4 = Master.
+# Abilities not listed here count as tier 2.
+ability-tiers:
+  # Air
+  AirSwipe: 1
+  AirPunch: 1
+  AirShield: 2
+  AirSpout: 2
+  AirScooter: 2
+  AirBurst: 3
+  AirBlade: 3
+  AirBreath: 3
+  AirWheel: 3
+  Tornado: 4
+  # Water
+  PhaseChange: 1
+  WaterBubble: 1
+  IceSpike: 2
+  Torrent: 2
+  WaterRing: 2
+  HealingWaters: 2
+  IceWall: 2
+  WaterSpout: 2
+  IceCrawl: 3
+  WaterWave: 3
+  FrostBreath: 3
+  OctopusForm: 3
+  WaterGimbal: 3
+  Iceberg: 4
+  BloodBending: 4
+  # Earth
+  RaiseEarth: 1
+  Collapse: 1
+  EarthTunnel: 1
+  Catapult: 2
+  EarthArmor: 2
+  EarthLine: 2
+  EarthShot: 2
+  EarthSurf: 2
+  Bulwark: 2
+  EarthGlove: 3
+  EarthSmash: 3
+  Shockwave: 3
+  MetalCable: 3
+  EarthPillars: 3
+  EarthShards: 3
+  LavaDisk: 4
+  LavaFlux: 4
+  # Fire
+  HeatControl: 1
+  FireJet: 1
+  Blaze: 1
+  FireShield: 2
+  FireWall: 2
+  FireBurst: 2
+  FlameRush: 2
+  FirePropagate: 2
+  FireKick: 2
+  FireSpin: 3
+  FireBreath: 3
+  FireWheel: 3
+  Combustion: 4
+  Lightning: 4
+  # --- KorraPack abilities (ProjectKorra moves added by the KorraPack addon)
+  # Air
+  AirSuction: 1
+  GaleHarvest: 1
+  AirCushion: 2
+  Glider: 2
+  AirSweep: 3
+  AirStream: 3
+  Suffocate: 4
+  Twister: 4
+  AirSphere: 4
+  # Water (ice)
+  Purify: 1
+  Surge: 2
+  IceBlast: 2
+  HealingRain: 2
+  IceSlide: 2
+  WaterArms: 3
+  IceBullet: 3
+  IceWave: 4
+  TidalWave: 4
+  # Earth (metal, lava)
+  Ripple: 1
+  Tremorsense: 1
+  EarthGrab: 2
+  EarthDome: 2
+  Extraction: 2
+  EarthBridge: 2
+  EarthSpout: 2
+  MetalClips: 3
+  LavaSurge: 3
+  Earthquake: 3
+  LavaFlow: 4
+  Sinkhole: 4
+  # Fire
+  Illumination: 1
+  Forge: 1
+  FireManipulation: 2
+  FireWhip: 2
+  Hearth: 2
+  JetBlast: 3
+  JetBlaze: 3
+  CometStrike: 4
+  Inferno: 4
+
+# ---------------------------------------------------------------------------
+# 1.2.0 Frontier
+# Safe zone around 0,0 (square: -300..300 on X and Z). Past it, three rings that get harder.
+# Every natural monster is replaced by a custom MythicMobs mob (plugins/MythicMobs/Mobs/frontier.yml).
+# Mob level = 1 at the safe zone edge, +1 every 200 blocks. The nether counts as 8x distance.
+# Books: chests give the highest tier of the ring (safe zone 1, ring 1 up to 2, ring 2 up to 3, ring 3 up to 4).
+# Each player gets their own loot from every chest. Bosses give every online bender a book.
+# Element levels 1-10 come from bending damage and kills (stored in plugins/BendingBooks/levels).
+# ---------------------------------------------------------------------------
+frontier:
+  enabled: true
+  safe-radius: 300
+  ring-2: 1000
+  ring-3: 2500
+  # 1.5.5: the middle of the safe zone and the rings
+  center-x: 0
+  center-z: 0
+
+# ---------------------------------------------------------------------------
+# 1.3.0 RPG
+# Coins (/coins, /pay), adventurer levels (+1 max health per level, max 30, /adventure),
+# parties (/party, /p), villager quests (/quests), bending enchant tomes (anvil or drop onto gear),
+# dungeons in vanilla structures, fast travel shrines, Spirit Night, Fire Nation raids, world bosses,
+# Magic Tomes (MagicAbilities powers) from bosses, dungeons, raids and Mystic villagers.
+# Player data: plugins/BendingBooks/players/. Shrines: plugins/BendingBooks/shrines.yml.
+# ---------------------------------------------------------------------------
+
+# 1.3.1: RPG data moved to plugins/BendingBooks/rpg/ (1.3.0 clashed with learned abilities in players/).
+# One-time reset: everyone keeps only safe-zone (tier 1) abilities. See migration-1.3.1.txt.
+# Bosses and dungeon keepers take 85% less damage unless 2+ players are fighting them, and fight in 3 phases.
+# Past the safe zone monsters are topped up around each player every 3 seconds, day or night.
+
+# 1.4.0: skeleton bolts (bending can stop them), /guide, Spirit Forge, element weather,
+# PvP outside the safe zone + /bounty, the Hollow Sovereign (push the dragon egg with a piston),
+# bosses recover when left alone and copy the healing of their closest player, boss crowns (resource pack).

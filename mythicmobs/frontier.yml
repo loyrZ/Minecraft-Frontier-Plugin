@@ -1,0 +1,1258 @@
+# KorraPack Frontier mobs (BendingBooks 1.5.0).
+# Every natural monster on the server is replaced by one of these. Level grows with distance from spawn.
+# Tags used by BendingBooks: frontier_mob / frontier_boss (health bars, loot, xp), bender_<element> (casts real bending).
+# Edit freely; run /mm reload after changes.
+
+Frontier_Wanderer:
+  Type: ZOMBIE
+  Display: '&7Lost Wanderer'
+  Health: 18
+  Damage: 2.5
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.21
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_Wanderer} @self ~onSpawn
+  - potion{type=SLOWNESS;duration=40;level=0} @target ~onAttack
+  Drops:
+  - exp 4
+  - bread 0-1 0.4
+  - rotten_flesh 0-2 0.5
+
+Frontier_PebbleSlinger:
+  Type: SKELETON
+  Display: '&7Pebble Slinger'
+  Health: 16
+  Damage: 2
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.24
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Equipment:
+  - bow HAND
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_PebbleSlinger} @self ~onSpawn
+  - damage{amount=2} @target ~onTimer:120
+  - throw{velocity=4;velocityY=2} @target ~onTimer:120
+  - effect:particles{p=block;m=cobblestone;a=12;hs=0.3;vs=0.3} @target ~onTimer:120
+  Drops:
+  - exp 4
+  - arrow 1-3 0.6
+
+Frontier_ThicketSpider:
+  Type: SPIDER
+  Display: '&2Thicket Spider'
+  Health: 14
+  Damage: 2
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.3
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_ThicketSpider} @self ~onSpawn
+  - potion{type=POISON;duration=50;level=0} @target ~onAttack 0.35
+  Drops:
+  - exp 4
+  - string 1-2 0.6
+
+Frontier_EmberImp:
+  Type: HUSK
+  Display: '&6Ember Imp'
+  Health: 14
+  Damage: 2
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.26
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_EmberImp} @self ~onSpawn
+  - addtag{tag=bender_fire} @self ~onSpawn
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=0} @self ~onSpawn
+  - effect:particles{p=flame;a=4;hs=0.2;vs=0.4;s=0.01} @self ~onTimer:20
+  Drops:
+  - exp 5
+  - coal 0-1 0.5
+
+Frontier_BreezeKid:
+  Type: ZOMBIE
+  Display: '&fGust Urchin'
+  Health: 12
+  Damage: 1.5
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.32
+    Silent: true
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_BreezeKid} @self ~onSpawn
+  - addtag{tag=bender_air} @self ~onSpawn
+  - leap{velocity=120} @target ~onTimer:100 0.5
+  - effect:particles{p=cloud;a=6;hs=0.3;vs=0.2;s=0.01} @self ~onTimer:20
+  Drops:
+  - exp 5
+  - feather 0-2 0.5
+
+Frontier_Bandit:
+  Type: ZOMBIE
+  Display: '&cRoad Bandit'
+  Health: 28
+  Damage: 4
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.27
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Equipment:
+  - iron_sword HAND
+  - leather_helmet HEAD
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_Bandit} @self ~onSpawn
+  - potion{type=BLINDNESS;duration=40;level=0} @PIR{r=4} ~onDamaged 0.2
+  - effect:particles{p=large_smoke;a=30;hs=1;vs=0.5;s=0.02} @self ~onDamaged 0.2
+  - potion{type=WEAKNESS;duration=60;level=0} @target ~onAttack 0.3
+  Drops:
+  - exp 10
+  - emerald 0-2 0.4
+  - iron_ingot 0-1 0.3
+  - gunpowder 0-2 0.5
+
+Frontier_RogueFirebender:
+  Type: SKELETON
+  Display: '&cRogue Firebender'
+  Health: 26
+  Damage: 4
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.26
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Equipment:
+  - stone_sword HAND
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_RogueFirebender} @self ~onSpawn
+  - addtag{tag=bender_fire} @self ~onSpawn
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=0} @self ~onSpawn
+  - ignite{ticks=60} @target ~onAttack
+  Drops:
+  - exp 12
+  - blaze_powder 0-1 0.3
+
+Frontier_TideScout:
+  Type: DROWNED
+  Display: '&bTide Scout'
+  Health: 26
+  Damage: 3.5
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.26
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_TideScout} @self ~onSpawn
+  - addtag{tag=bender_water} @self ~onSpawn
+  - potion{type=WATER_BREATHING;duration=999999;level=0} @self ~onSpawn
+  - potion{type=SLOWNESS;duration=40;level=0} @target ~onAttack 0.4
+  Drops:
+  - exp 12
+  - prismarine_shard 0-1 0.3
+  - potion 0-1 0.15
+
+Frontier_MudCrawler:
+  Type: HUSK
+  Display: '&6Mud Crawler'
+  Health: 32
+  Damage: 4
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.23
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_MudCrawler} @self ~onSpawn
+  - addtag{tag=bender_earth} @self ~onSpawn
+  - potion{type=SLOWNESS;duration=60;level=1} @target ~onAttack
+  - effect:particles{p=block;m=mud;a=15;hs=0.4;vs=0.2} @self ~onTimer:40
+  Drops:
+  - exp 12
+  - clay_ball 1-3 0.6
+  - slime_ball 0-1 0.3
+
+Frontier_GustSprite:
+  Type: STRAY
+  Display: '&fGust Sprite'
+  Health: 22
+  Damage: 3
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.3
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Equipment:
+  - bow HAND
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_GustSprite} @self ~onSpawn
+  - addtag{tag=bender_air} @self ~onSpawn
+  - potion{type=SLOW_FALLING;duration=999999;level=0} @self ~onSpawn
+  - throw{velocity=6;velocityY=3} @target ~onAttack 0.5
+  Drops:
+  - exp 12
+  - feather 1-2 0.6
+
+Frontier_FrostWraith:
+  Type: STRAY
+  Display: '&bFrost Wraith'
+  Health: 26
+  Damage: 3.5
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.25
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Equipment:
+  - bow HAND
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_FrostWraith} @self ~onSpawn
+  - freeze{ticks=100} @target ~onAttack
+  - potion{type=SLOWNESS;duration=60;level=1} @PIR{r=5} ~onTimer:100
+  - effect:particles{p=snowflake;a=20;hs=1;vs=0.5;s=0.02} @self ~onTimer:100
+  Drops:
+  - exp 12
+  - packed_ice 0-1 0.3
+
+Frontier_FireSoldier:
+  Type: ZOMBIE
+  Display: '&4Fire Nation Soldier'
+  Health: 45
+  Damage: 6
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.26
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Equipment:
+  - iron_sword HAND
+  - iron_helmet HEAD
+  - chainmail_chestplate CHEST
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_FireSoldier} @self ~onSpawn
+  - addtag{tag=bender_fire} @self ~onSpawn
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=0} @self ~onSpawn
+  - potion{type=SPEED;duration=100;level=0} @MIR{r=10;types=Frontier_Wanderer,Frontier_PebbleSlinger,Frontier_ThicketSpider,Frontier_EmberImp,Frontier_BreezeKid,Frontier_Bandit,Frontier_RogueFirebender,Frontier_TideScout,Frontier_MudCrawler,Frontier_GustSprite,Frontier_FrostWraith,Frontier_FireSoldier,Frontier_Earthshaker,Frontier_TideWitch,Frontier_Windcaller,Frontier_SpiritWolf,Frontier_CombustionAssassin,Frontier_AshBrute,Frontier_LightningSage,Frontier_DarkSpirit,Frontier_IceTitan,Frontier_Riptide,Frontier_AshWraith,Frontier_EmberWisp,Frontier_MagmaBrute,Frontier_SkyEmber,Frontier_LostSpirit,Frontier_KeeperPharaoh,Frontier_KeeperVineQueen,Frontier_KeeperDrownedKing,Frontier_KeeperCryptLord,Frontier_KeeperWarchief,Frontier_KeeperEmberLord,Frontier_RaidCommander} ~onDamaged 0.25
+  - ignite{ticks=80} @target ~onAttack
+  Drops:
+  - exp 25
+  - iron_ingot 1-2 0.5
+  - gold_ingot 0-1 0.2
+
+Frontier_Earthshaker:
+  Type: HUSK
+  Display: '&6Earthshaker'
+  Health: 60
+  Damage: 7
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.22
+    KnockbackResistance: 0.6
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_Earthshaker} @self ~onSpawn
+  - addtag{tag=bender_earth} @self ~onSpawn
+  - throw{velocity=6;velocityY=6} @PIR{r=5} ~onTimer:160
+  - effect:particles{p=block;m=dirt;a=40;hs=2;vs=0.2} @self ~onTimer:160
+  - sound{s=entity.generic.explode;v=1;p=0.6} @self ~onTimer:160
+  Drops:
+  - exp 25
+  - iron_ingot 1-3 0.5
+
+Frontier_TideWitch:
+  Type: WITCH
+  Display: '&3Tide Witch'
+  Health: 40
+  Damage: 4
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.25
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_TideWitch} @self ~onSpawn
+  - addtag{tag=bender_water} @self ~onSpawn
+  - heal{amount=6} @MIR{r=10;types=Frontier_Wanderer,Frontier_PebbleSlinger,Frontier_ThicketSpider,Frontier_EmberImp,Frontier_BreezeKid,Frontier_Bandit,Frontier_RogueFirebender,Frontier_TideScout,Frontier_MudCrawler,Frontier_GustSprite,Frontier_FrostWraith,Frontier_FireSoldier,Frontier_Earthshaker,Frontier_TideWitch,Frontier_Windcaller,Frontier_SpiritWolf,Frontier_CombustionAssassin,Frontier_AshBrute,Frontier_LightningSage,Frontier_DarkSpirit,Frontier_IceTitan,Frontier_Riptide,Frontier_AshWraith,Frontier_EmberWisp,Frontier_MagmaBrute,Frontier_SkyEmber,Frontier_LostSpirit,Frontier_KeeperPharaoh,Frontier_KeeperVineQueen,Frontier_KeeperDrownedKing,Frontier_KeeperCryptLord,Frontier_KeeperWarchief,Frontier_KeeperEmberLord,Frontier_RaidCommander} ~onTimer:120
+  - effect:particles{p=splash;a=40;hs=3;vs=1} @self ~onTimer:120
+  - pull{velocity=4} @target ~onTimer:140 0.5
+  Drops:
+  - exp 25
+  - potion 1-2 0.5
+  - glowstone_dust 0-2 0.4
+
+Frontier_Windcaller:
+  Type: EVOKER
+  Display: '&fWindcaller'
+  Health: 42
+  Damage: 5
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.26
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_Windcaller} @self ~onSpawn
+  - addtag{tag=bender_air} @self ~onSpawn
+  - throw{velocity=8;velocityY=4} @PIR{r=6} ~onTimer:180
+  - effect:particles{p=cloud;a=50;hs=2;vs=1;s=0.05} @self ~onTimer:180
+  Drops:
+  - exp 25
+  - emerald 1-2 0.5
+
+Frontier_SpiritWolf:
+  Type: WOLF
+  Display: '&9Spirit Wolf'
+  Health: 34
+  Damage: 5
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.36
+    Angry: true
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_SpiritWolf} @self ~onSpawn
+  - potion{type=DARKNESS;duration=60;level=0} @target ~onAttack 0.3
+  - teleport{spreadh=2;spreadv=0} @target ~onTimer:120 0.5
+  - effect:particles{p=soul;a=10;hs=0.3;vs=0.3} @self ~onTimer:120
+  Drops:
+  - exp 22
+  - bone 1-2 0.6
+
+Frontier_CombustionAssassin:
+  Type: WITHER_SKELETON
+  Display: '&4Combustion Assassin'
+  Health: 70
+  Damage: 9
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.28
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Equipment:
+  - netherite_sword HAND
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_CombustionAssassin} @self ~onSpawn
+  - addtag{tag=bender_fire} @self ~onSpawn
+  - explosion{yield=1.5;blockdamage=false;fire=false} @target ~onTimer:200
+  - effect:particles{p=flame;a=30;hs=0.2;vs=0.2;s=0.1} @target ~onTimer:200
+  Drops:
+  - exp 50
+  - diamond 0-1 0.25
+  - wither_skeleton_skull 0-1 0.02
+
+Frontier_AshBrute:
+  Type: RAVAGER
+  Display: '&8Ash Brute'
+  Health: 120
+  Damage: 10
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.24
+    KnockbackResistance: 0.9
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_AshBrute} @self ~onSpawn
+  - throw{velocity=10;velocityY=5} @target ~onAttack
+  - potion{type=BLINDNESS;duration=40;level=0} @PIR{r=6} ~onTimer:200
+  - effect:particles{p=ash;a=80;hs=3;vs=1} @self ~onTimer:200
+  Drops:
+  - exp 60
+  - diamond 0-2 0.3
+  - leather 2-4 0.8
+
+Frontier_LightningSage:
+  Type: EVOKER
+  Display: '&eLightning Sage'
+  Health: 60
+  Damage: 7
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.26
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_LightningSage} @self ~onSpawn
+  - lightning{damage=6} @target ~onTimer:140
+  - effect:particles{p=electric_spark;a=30;hs=0.5;vs=1} @self ~onTimer:140
+  Drops:
+  - exp 50
+  - emerald 2-4 0.6
+  - copper_ingot 2-5 0.6
+
+Frontier_DarkSpirit:
+  Type: ZOMBIE
+  Display: '&5Dark Spirit'
+  Health: 65
+  Damage: 8
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.3
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Equipment:
+  - netherite_helmet HEAD
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_DarkSpirit} @self ~onSpawn
+  - potion{type=INVISIBILITY;duration=999999;level=0} @self ~onSpawn
+  - potion{type=DARKNESS;duration=80;level=0} @PIR{r=8} ~onTimer:160
+  - teleport{spreadh=3;spreadv=0} @target ~onTimer:100
+  - effect:particles{p=soul_fire_flame;a=8;hs=0.3;vs=0.6;s=0.01} @self ~onTimer:10
+  Drops:
+  - exp 50
+  - ender_pearl 0-2 0.5
+  - echo_shard 0-1 0.05
+
+Frontier_IceTitan:
+  Type: STRAY
+  Display: '&bIce Titan'
+  Health: 110
+  Damage: 9
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.22
+    KnockbackResistance: 0.8
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Equipment:
+  - iron_sword HAND
+  - diamond_helmet HEAD
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_IceTitan} @self ~onSpawn
+  - addtag{tag=bender_water} @self ~onSpawn
+  - potion{type=SLOWNESS;duration=60;level=1} @PIR{r=7} ~onTimer:60
+  - freeze{ticks=140} @target ~onAttack
+  - effect:particles{p=snowflake;a=30;hs=2;vs=1} @self ~onTimer:60
+  Drops:
+  - exp 60
+  - diamond 0-1 0.3
+  - blue_ice 1-3 0.5
+
+Frontier_Riptide:
+  Type: DROWNED
+  Display: '&3Riptide Lurker'
+  Health: 30
+  Damage: 4
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.27
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Equipment:
+  - trident HAND
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_Riptide} @self ~onSpawn
+  - addtag{tag=bender_water} @self ~onSpawn
+  - pull{velocity=5} @target ~onTimer:120 0.6
+  - potion{type=WATER_BREATHING;duration=999999;level=0} @self ~onSpawn
+  Drops:
+  - exp 12
+  - prismarine_crystals 0-2 0.4
+  - nautilus_shell 0-1 0.05
+
+Frontier_AshWraith:
+  Type: WITHER_SKELETON
+  Display: '&8Ash Wraith'
+  Health: 50
+  Damage: 7
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.27
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Equipment:
+  - stone_sword HAND
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_AshWraith} @self ~onSpawn
+  - addtag{tag=bender_fire} @self ~onSpawn
+  - ignite{ticks=80} @target ~onAttack
+  - effect:particles{p=ash;a=20;hs=0.5;vs=1} @self ~onTimer:40
+  Drops:
+  - exp 25
+  - coal 1-3 0.6
+  - bone 1-2 0.5
+  - wither_skeleton_skull 0-1 0.025
+
+Frontier_EmberWisp:
+  Type: BLAZE
+  Display: '&6Ember Wisp'
+  Health: 40
+  Damage: 5
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_EmberWisp} @self ~onSpawn
+  - shootfireball{yield=1;velocity=1;incendiary=false} @target ~onTimer:80
+  Drops:
+  - exp 20
+  - blaze_rod 0-1 0.4
+
+Frontier_MagmaBrute:
+  Type: PIGLIN_BRUTE
+  Display: '&cMagma Brute'
+  Health: 70
+  Damage: 9
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+    MovementSpeed: 0.27
+    KnockbackResistance: 0.5
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Equipment:
+  - golden_axe HAND
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_MagmaBrute} @self ~onSpawn
+  - addtag{tag=bender_earth} @self ~onSpawn
+  - throw{velocity=7;velocityY=4} @target ~onAttack 0.4
+  - effect:particles{p=lava;a=10;hs=0.5;vs=0.5} @self ~onTimer:60
+  Drops:
+  - exp 30
+  - gold_ingot 1-2 0.5
+  - magma_cream 0-2 0.4
+
+Frontier_SkyEmber:
+  Type: GHAST
+  Display: '&eSky Ember'
+  Health: 50
+  Damage: 6
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_SkyEmber} @self ~onSpawn
+  - shootfireball{yield=1.5;velocity=1.5;incendiary=false} @target ~onTimer:100
+  Drops:
+  - exp 25
+  - ghast_tear 0-1 0.4
+  - gunpowder 1-2 0.6
+
+Frontier_TerraColossus:
+  Type: RAVAGER
+  Display: '&6&lTerra Colossus'
+  Health: 400
+  Damage: 14
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    FollowRange: 40
+    AlwaysShowName: true
+    MovementSpeed: 0.25
+    KnockbackResistance: 1
+  LevelModifiers:
+    Health: 15
+    Damage: 0.6
+  BossBar:
+    Enabled: true
+    Title: '&6&lTerra Colossus'
+    Range: 60
+    Color: RED
+    Style: SEGMENTED_10
+  Skills:
+  - addtag{tag=frontier_boss} @self ~onSpawn
+  - addtag{tag=mm.Frontier_TerraColossus} @self ~onSpawn
+  - addtag{tag=bender_earth} @self ~onSpawn
+  - throw{velocity=6;velocityY=4} @target ~onAttack
+  - damage{amount=8} @PIR{r=7} ~onTimer:200
+  - throw{velocity=10;velocityY=8} @PIR{r=7} ~onTimer:200
+  - effect:particles{p=block;m=stone;a=150;hs=5;vs=0.5} @self ~onTimer:200
+  - sound{s=entity.ravager.roar;v=2;p=0.6} @self ~onTimer:200
+  - potion{type=SLOWNESS;duration=60;level=2} @PIR{r=12} ~onTimer:260
+  - effect:particles{p=block;m=sand;a=100;hs=6;vs=0.2} @self ~onTimer:260
+  - leap{velocity=160} @target ~onTimer:340
+  - summon{type=Frontier_MudCrawler;amount=2;radius=4} @self ~onTimer:500
+  - potion{type=RESISTANCE;duration=100;level=1} @self ~onDamaged 0.08
+  - effect:particles{p=block;m=deepslate;a=40;hs=1;vs=1} @self ~onDamaged 0.08
+  - 'message{m="&6Terra Colossus: &7The earth remembers every step you take."} @PIR{r=40} ~onSpawn'
+  Drops:
+  - exp 500
+  - diamond 3-6 1
+  - emerald 4-8 1
+  - netherite_scrap 1-2 0.5
+
+Frontier_PhoenixTyrant:
+  Type: BLAZE
+  Display: '&c&lPhoenix Tyrant'
+  Health: 350
+  Damage: 12
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    FollowRange: 40
+    AlwaysShowName: true
+  LevelModifiers:
+    Health: 14
+    Damage: 0.6
+  BossBar:
+    Enabled: true
+    Title: '&c&lPhoenix Tyrant'
+    Range: 60
+    Color: RED
+    Style: SEGMENTED_10
+  Skills:
+  - addtag{tag=frontier_boss} @self ~onSpawn
+  - addtag{tag=mm.Frontier_PhoenixTyrant} @self ~onSpawn
+  - addtag{tag=bender_fire} @self ~onSpawn
+  - ignite{ticks=100} @target ~onAttack
+  - shootfireball{yield=2;velocity=1.5;incendiary=false} @target ~onTimer:60
+  - shootfireball{yield=1;velocity=1.2;incendiary=false} @PIR{r=30} ~onTimer:240
+  - damage{amount=6} @PIR{r=6} ~onTimer:180
+  - ignite{ticks=100} @PIR{r=6} ~onTimer:180
+  - effect:particles{p=flame;a=200;hs=4;vs=2;s=0.08} @self ~onTimer:180
+  - teleport{spreadh=6;spreadv=0} @target ~onTimer:300
+  - potion{type=WEAKNESS;duration=80;level=0} @PIR{r=8} ~onTimer:300
+  - summon{type=Frontier_EmberImp;amount=3;radius=4} @self ~onTimer:450
+  - heal{amount=30} @self ~onTimer:600
+  - effect:particles{p=lava;a=60;hs=1;vs=2} @self ~onTimer:600
+  - 'message{m="&cPhoenix Tyrant: &7Burn, and be reborn as ash!"} @PIR{r=40} ~onSpawn'
+  Drops:
+  - exp 500
+  - diamond 3-6 1
+  - blaze_rod 4-8 1
+  - netherite_scrap 1-2 0.5
+
+Frontier_TideLeviathan:
+  Type: DROWNED
+  Display: '&3&lTide Leviathan'
+  Health: 380
+  Damage: 13
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    FollowRange: 40
+    AlwaysShowName: true
+    MovementSpeed: 0.27
+    KnockbackResistance: 1
+  LevelModifiers:
+    Health: 15
+    Damage: 0.6
+  Equipment:
+  - trident HAND
+  BossBar:
+    Enabled: true
+    Title: '&3&lTide Leviathan'
+    Range: 60
+    Color: RED
+    Style: SEGMENTED_10
+  Skills:
+  - addtag{tag=frontier_boss} @self ~onSpawn
+  - addtag{tag=mm.Frontier_TideLeviathan} @self ~onSpawn
+  - addtag{tag=bender_water} @self ~onSpawn
+  - potion{type=SLOWNESS;duration=60;level=1} @target ~onAttack
+  - pull{velocity=6} @target ~onTimer:120
+  - damage{amount=7} @PIR{r=8} ~onTimer:200
+  - throw{velocity=8;velocityY=3} @PIR{r=8} ~onTimer:200
+  - effect:particles{p=splash;a=250;hs=5;vs=2} @self ~onTimer:200
+  - freeze{ticks=120} @PIR{r=10} ~onTimer:280
+  - potion{type=BLINDNESS;duration=40;level=0} @PIR{r=10} ~onTimer:280
+  - teleport{spreadh=4;spreadv=0} @target ~onTimer:360
+  - summon{type=Frontier_Riptide;amount=3;radius=4} @self ~onTimer:500
+  - heal{amount=10} @self ~onTimer:100 0.3
+  - 'message{m="&3Tide Leviathan: &7The tide always comes back."} @PIR{r=40} ~onSpawn'
+  Drops:
+  - exp 500
+  - diamond 3-6 1
+  - heart_of_the_sea 0-1 0.3
+  - netherite_scrap 1-2 0.5
+
+Frontier_StormDjinn:
+  Type: BREEZE
+  Display: '&f&lStorm Djinn'
+  Health: 320
+  Damage: 11
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    FollowRange: 40
+    AlwaysShowName: true
+  LevelModifiers:
+    Health: 13
+    Damage: 0.6
+  BossBar:
+    Enabled: true
+    Title: '&f&lStorm Djinn'
+    Range: 60
+    Color: RED
+    Style: SEGMENTED_10
+  Skills:
+  - addtag{tag=frontier_boss} @self ~onSpawn
+  - addtag{tag=mm.Frontier_StormDjinn} @self ~onSpawn
+  - addtag{tag=bender_air} @self ~onSpawn
+  - throw{velocity=9;velocityY=6} @target ~onAttack
+  - lightning{damage=6} @target ~onTimer:120
+  - lightning{damage=4} @PIR{r=20} ~onTimer:300
+  - throw{velocity=12;velocityY=10} @PIR{r=9} ~onTimer:220
+  - effect:particles{p=cloud;a=250;hs=5;vs=3;s=0.1} @self ~onTimer:220
+  - potion{type=LEVITATION;duration=40;level=1} @target ~onTimer:260
+  - teleport{spreadh=8;spreadv=0} @target ~onTimer:180
+  - summon{type=Frontier_GustSprite;amount=3;radius=5} @self ~onTimer:450
+  - potion{type=SPEED;duration=100;level=1} @self ~onDamaged 0.1
+  - 'message{m="&fStorm Djinn: &7You stand on the ground. I AM the sky."} @PIR{r=40} ~onSpawn'
+  Drops:
+  - exp 500
+  - diamond 3-6 1
+  - breeze_rod 3-6 1
+  - netherite_scrap 1-2 0.5
+
+
+Frontier_LostSpirit:
+  Type: VEX
+  Display: '&dLost Spirit'
+  Health: 20
+  Damage: 4
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: true
+    FollowRange: 28
+    AlwaysShowName: true
+  LevelModifiers:
+    Health: 2.5
+    Damage: 0.35
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_LostSpirit} @self ~onSpawn
+  - potion{type=DARKNESS;duration=40;level=0} @target ~onAttack
+  - effect:particles{p=soul;a=6;hs=0.2;vs=0.2} @self ~onTimer:20
+  Drops:
+  - exp 8
+  - ghast_tear 0-1 0.05
+
+Frontier_KeeperPharaoh:
+  Type: HUSK
+  Display: '&e&lSand Pharaoh'
+  Health: 160
+  Damage: 9
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    FollowRange: 40
+    AlwaysShowName: true
+    MovementSpeed: 0.25
+    KnockbackResistance: 0.7
+  LevelModifiers:
+    Health: 8
+    Damage: 0.5
+  Equipment:
+  - golden_helmet HEAD
+  - golden_sword HAND
+  BossBar:
+    Enabled: true
+    Title: '&e&lSand Pharaoh'
+    Range: 50
+    Color: PURPLE
+    Style: SEGMENTED_10
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_KeeperPharaoh} @self ~onSpawn
+  - addtag{tag=frontier_keeper} @self ~onSpawn
+  - addtag{tag=bender_earth} @self ~onSpawn
+  - potion{type=BLINDNESS;duration=60;level=0} @PIR{r=8} ~onTimer:200
+  - effect:particles{p=block;m=sand;a=100;hs=4;vs=1} @self ~onTimer:200
+  - summon{type=Frontier_MudCrawler;amount=2;radius=4} @self ~onTimer:400
+  - 'message{m="&eSand Pharaoh: &7Who disturbs my tomb?"} @PIR{r=30} ~onSpawn'
+  - leap{velocity=140} @target ~onTimer:260
+  - damage{amount=6} @PIR{r=6} ~onTimer:220
+  Drops:
+  - exp 150
+  - gold_ingot 3-6 1
+  - diamond 0-2 0.4
+
+Frontier_KeeperVineQueen:
+  Type: WITCH
+  Display: '&2&lVine Queen'
+  Health: 150
+  Damage: 8
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    FollowRange: 40
+    AlwaysShowName: true
+    MovementSpeed: 0.26
+  LevelModifiers:
+    Health: 8
+    Damage: 0.5
+  BossBar:
+    Enabled: true
+    Title: '&2&lVine Queen'
+    Range: 50
+    Color: PURPLE
+    Style: SEGMENTED_10
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_KeeperVineQueen} @self ~onSpawn
+  - addtag{tag=frontier_keeper} @self ~onSpawn
+  - addtag{tag=bender_water} @self ~onSpawn
+  - potion{type=POISON;duration=80;level=1} @PIR{r=7} ~onTimer:160
+  - pull{velocity=5} @target ~onTimer:120
+  - heal{amount=20} @self ~onTimer:400
+  - effect:particles{p=spore_blossom_air;a=60;hs=3;vs=1} @self ~onTimer:160
+  - 'message{m="&2Vine Queen: &7The jungle takes back what is hers."} @PIR{r=30} ~onSpawn'
+  - potion{type=SLOWNESS;duration=60;level=1} @target ~onAttack
+  - summon{type=Frontier_ThicketSpider;amount=2;radius=3} @self ~onTimer:360
+  Drops:
+  - exp 150
+  - emerald 3-6 1
+  - diamond 0-2 0.4
+
+Frontier_KeeperDrownedKing:
+  Type: DROWNED
+  Display: '&3&lDrowned King'
+  Health: 180
+  Damage: 10
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    FollowRange: 40
+    AlwaysShowName: true
+    MovementSpeed: 0.27
+    KnockbackResistance: 0.8
+  LevelModifiers:
+    Health: 9
+    Damage: 0.5
+  Equipment:
+  - trident HAND
+  - golden_helmet HEAD
+  BossBar:
+    Enabled: true
+    Title: '&3&lDrowned King'
+    Range: 50
+    Color: PURPLE
+    Style: SEGMENTED_10
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_KeeperDrownedKing} @self ~onSpawn
+  - addtag{tag=frontier_keeper} @self ~onSpawn
+  - addtag{tag=bender_water} @self ~onSpawn
+  - pull{velocity=6} @PIR{r=10} ~onTimer:160
+  - potion{type=SLOWNESS;duration=60;level=1} @PIR{r=6} ~onTimer:160
+  - summon{type=Frontier_Riptide;amount=2;radius=4} @self ~onTimer:400
+  - 'message{m="&3Drowned King: &7The sea keeps what it takes."} @PIR{r=30} ~onSpawn'
+  - damage{amount=7} @PIR{r=7} ~onTimer:220
+  - freeze{ticks=80} @target ~onAttack 0.4
+  Drops:
+  - exp 150
+  - prismarine_crystals 3-6 1
+  - heart_of_the_sea 0-1 0.1
+  - diamond 0-2 0.4
+
+Frontier_KeeperCryptLord:
+  Type: WITHER_SKELETON
+  Display: '&8&lCrypt Lord'
+  Health: 190
+  Damage: 11
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    FollowRange: 40
+    AlwaysShowName: true
+    MovementSpeed: 0.26
+    KnockbackResistance: 0.8
+  LevelModifiers:
+    Health: 9
+    Damage: 0.55
+  Equipment:
+  - netherite_sword HAND
+  - netherite_helmet HEAD
+  BossBar:
+    Enabled: true
+    Title: '&8&lCrypt Lord'
+    Range: 50
+    Color: PURPLE
+    Style: SEGMENTED_10
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_KeeperCryptLord} @self ~onSpawn
+  - addtag{tag=frontier_keeper} @self ~onSpawn
+  - summon{type=Frontier_DarkSpirit;amount=1;radius=4} @self ~onTimer:300
+  - potion{type=WITHER;duration=60;level=0} @target ~onAttack
+  - teleport{spreadh=2;spreadv=0} @target ~onTimer:200
+  - effect:particles{p=soul_fire_flame;a=40;hs=1;vs=1} @self ~onTimer:200
+  - 'message{m="&8Crypt Lord: &7You will join my guards."} @PIR{r=30} ~onSpawn'
+  - damage{amount=6} @PIR{r=6} ~onTimer:240
+  - heal{amount=15} @self ~onTimer:420
+  Drops:
+  - exp 160
+  - diamond 1-3 0.6
+  - wither_skeleton_skull 0-1 0.1
+
+Frontier_KeeperWarchief:
+  Type: VINDICATOR
+  Display: '&c&lBandit Warchief'
+  Health: 170
+  Damage: 12
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    FollowRange: 40
+    AlwaysShowName: true
+    MovementSpeed: 0.28
+  LevelModifiers:
+    Health: 8
+    Damage: 0.55
+  Equipment:
+  - diamond_axe HAND
+  BossBar:
+    Enabled: true
+    Title: '&c&lBandit Warchief'
+    Range: 50
+    Color: PURPLE
+    Style: SEGMENTED_10
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_KeeperWarchief} @self ~onSpawn
+  - addtag{tag=frontier_keeper} @self ~onSpawn
+  - addtag{tag=bender_fire} @self ~onSpawn
+  - potion{type=SPEED;duration=100;level=1} @MIR{r=12;types=Frontier_Wanderer,Frontier_PebbleSlinger,Frontier_ThicketSpider,Frontier_EmberImp,Frontier_BreezeKid,Frontier_Bandit,Frontier_RogueFirebender,Frontier_TideScout,Frontier_MudCrawler,Frontier_GustSprite,Frontier_FrostWraith,Frontier_FireSoldier,Frontier_Earthshaker,Frontier_TideWitch,Frontier_Windcaller,Frontier_SpiritWolf,Frontier_CombustionAssassin,Frontier_AshBrute,Frontier_LightningSage,Frontier_DarkSpirit,Frontier_IceTitan,Frontier_Riptide,Frontier_AshWraith,Frontier_EmberWisp,Frontier_MagmaBrute,Frontier_SkyEmber,Frontier_LostSpirit,Frontier_KeeperPharaoh,Frontier_KeeperVineQueen,Frontier_KeeperDrownedKing,Frontier_KeeperCryptLord,Frontier_KeeperWarchief,Frontier_KeeperEmberLord,Frontier_RaidCommander} ~onTimer:240
+  - throw{velocity=8;velocityY=4} @target ~onAttack 0.4
+  - 'message{m="&cBandit Warchief: &7Take everything they have!"} @PIR{r=30} ~onSpawn'
+  - leap{velocity=150} @target ~onTimer:200
+  - summon{type=Frontier_Bandit;amount=2;radius=4} @self ~onTimer:360
+  Drops:
+  - exp 150
+  - emerald 4-8 1
+  - totem_of_undying 0-1 0.05
+
+Frontier_KeeperEmberLord:
+  Type: BLAZE
+  Display: '&6&lEmber Lord'
+  Health: 170
+  Damage: 11
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    FollowRange: 40
+    AlwaysShowName: true
+  LevelModifiers:
+    Health: 8
+    Damage: 0.55
+  BossBar:
+    Enabled: true
+    Title: '&6&lEmber Lord'
+    Range: 50
+    Color: PURPLE
+    Style: SEGMENTED_10
+  Skills:
+  - addtag{tag=frontier_mob} @self ~onSpawn
+  - addtag{tag=mm.Frontier_KeeperEmberLord} @self ~onSpawn
+  - addtag{tag=frontier_keeper} @self ~onSpawn
+  - addtag{tag=bender_fire} @self ~onSpawn
+  - shootfireball{yield=1.5;velocity=1.5;incendiary=false} @target ~onTimer:60
+  - ignite{ticks=100} @PIR{r=6} ~onTimer:160
+  - effect:particles{p=flame;a=80;hs=2;vs=2;s=0.05} @self ~onTimer:160
+  - 'message{m="&6Ember Lord: &7Kneel before the flame."} @PIR{r=30} ~onSpawn'
+  - damage{amount=6} @PIR{r=6} ~onTimer:220
+  - teleport{spreadh=4;spreadv=0} @target ~onTimer:300
+  Drops:
+  - exp 150
+  - blaze_rod 2-5 1
+  - diamond 0-2 0.4
+
+Frontier_RaidCommander:
+  Type: PILLAGER
+  Display: '&4&lFire Nation Commander'
+  Health: 300
+  Damage: 12
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    FollowRange: 40
+    AlwaysShowName: true
+    MovementSpeed: 0.27
+    KnockbackResistance: 0.8
+  LevelModifiers:
+    Health: 12
+    Damage: 0.6
+  Equipment:
+  - crossbow HAND
+  - iron_helmet HEAD
+  BossBar:
+    Enabled: true
+    Title: '&4&lFire Nation Commander'
+    Range: 50
+    Color: RED
+    Style: SEGMENTED_10
+  Skills:
+  - addtag{tag=frontier_boss} @self ~onSpawn
+  - addtag{tag=mm.Frontier_RaidCommander} @self ~onSpawn
+  - addtag{tag=bender_fire} @self ~onSpawn
+  - addtag{tag=raid_commander} @self ~onSpawn
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=0} @self ~onSpawn
+  - ignite{ticks=80} @target ~onAttack
+  - potion{type=STRENGTH;duration=200;level=0} @MIR{r=16;types=Frontier_Wanderer,Frontier_PebbleSlinger,Frontier_ThicketSpider,Frontier_EmberImp,Frontier_BreezeKid,Frontier_Bandit,Frontier_RogueFirebender,Frontier_TideScout,Frontier_MudCrawler,Frontier_GustSprite,Frontier_FrostWraith,Frontier_FireSoldier,Frontier_Earthshaker,Frontier_TideWitch,Frontier_Windcaller,Frontier_SpiritWolf,Frontier_CombustionAssassin,Frontier_AshBrute,Frontier_LightningSage,Frontier_DarkSpirit,Frontier_IceTitan,Frontier_Riptide,Frontier_AshWraith,Frontier_EmberWisp,Frontier_MagmaBrute,Frontier_SkyEmber,Frontier_LostSpirit,Frontier_KeeperPharaoh,Frontier_KeeperVineQueen,Frontier_KeeperDrownedKing,Frontier_KeeperCryptLord,Frontier_KeeperWarchief,Frontier_KeeperEmberLord,Frontier_RaidCommander} ~onTimer:300
+  - ignite{ticks=80} @PIR{r=6} ~onTimer:160
+  - effect:particles{p=flame;a=120;hs=3;vs=1;s=0.05} @self ~onTimer:160
+  - potion{type=SLOWNESS;duration=60;level=1} @PIR{r=10} ~onTimer:240
+  - summon{type=Frontier_FireSoldier;amount=2;radius=5} @self ~onTimer:400
+  - heal{amount=25} @self ~onTimer:500
+  - 'message{m="&4Commander: &7Burn their gate to the ground!"} @PIR{r=50} ~onSpawn'
+  Drops:
+  - exp 400
+  - diamond 2-4 1
+  - emerald 4-8 1
+
+Frontier_HollowSovereign:
+  Type: WITHER_SKELETON
+  Display: '&5&lThe Hollow Sovereign'
+  Health: 1600
+  Damage: 16
+  Options:
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    FollowRange: 64
+    AlwaysShowName: true
+    MovementSpeed: 0.27
+    KnockbackResistance: 1
+  LevelModifiers:
+    Health: 40
+    Damage: 0.6
+  BossBar:
+    Enabled: true
+    Title: '&5&lThe Hollow Sovereign'
+    Range: 100
+    Color: PURPLE
+    Style: SEGMENTED_20
+  Equipment:
+  - netherite_sword HAND
+  Skills:
+  - addtag{tag=frontier_boss} @self ~onSpawn
+  - addtag{tag=mm.Frontier_HollowSovereign} @self ~onSpawn
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=0} @self ~onSpawn
+  - potion{type=WITHER;duration=60;level=1} @target ~onAttack
+  - shootfireball{yield=1.5;velocity=1.4;incendiary=false} @target ~onTimer:80
+  - lightning{damage=6} @PIR{r=25} ~onTimer:240
+  - pull{velocity=6} @PIR{r=20} ~onTimer:300
+  - damage{amount=10} @PIR{r=8} ~onTimer:200
+  - throw{velocity=10;velocityY=6} @PIR{r=8} ~onTimer:200
+  - effect:particles{p=soul_fire_flame;a=300;hs=6;vs=2;s=0.05} @self ~onTimer:200
+  - potion{type=DARKNESS;duration=100;level=0} @PIR{r=40} ~onTimer:400
+  - potion{type=LEVITATION;duration=40;level=1} @target ~onTimer:350
+  - teleport{spreadh=6;spreadv=0} @target ~onTimer:160
+  - summon{type=Frontier_LostSpirit;amount=3;radius=6} @self ~onTimer:450
+  - 'message{m="&5The Hollow Sovereign: &7You pushed the egg. You woke me. Now stay."} @PIR{r=80} ~onSpawn'
+  Drops:
+  - exp 2000
+  - diamond 6-12 1
+  - netherite_ingot 1-2 1
